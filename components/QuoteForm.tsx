@@ -1,42 +1,19 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useForm, ValidationError } from "@formspree/react";
 
-export function QuoteForm() {
-  const [state, setState] = useState<"idle" | "sending" | "success" | "error" | "unconfigured">("idle");
+export default function QuoteForm() {
+  const [state, handleSubmit] = useForm("maqzdgeq");
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
-    if (!endpoint || endpoint.includes("your-form-id")) {
-      setState("unconfigured");
-      return;
-    }
-
-    setState("sending");
-    try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      });
-      if (!response.ok) throw new Error("Submission failed");
-      form.reset();
-      setState("success");
-    } catch {
-      setState("error");
-    }
-  }
-
-  if (state === "success") {
+  if (state.succeeded) {
     return (
       <div className="grid min-h-[420px] place-items-center rounded-[2rem] bg-mintwash p-8 text-center">
         <div>
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-500 text-3xl text-white">✓</div>
-          <h2 className="mt-6 font-display text-2xl font-extrabold text-navy-950">Thanks!</h2>
-          <p className="mt-3 max-w-sm text-slate-600">We received your quote request and will reach out soon.</p>
-          <button onClick={() => setState("idle")} className="mt-6 text-sm font-extrabold text-peach-600">Send another request</button>
+          <h2 className="mt-6 font-display text-2xl font-extrabold text-navy-950">Quote request received!</h2>
+          <p className="mt-3 max-w-sm text-slate-600">
+            Thanks for reaching out to Peach State Pressure Washing. We&apos;ll contact you soon about your free quote.
+          </p>
         </div>
       </div>
     );
@@ -49,31 +26,36 @@ export function QuoteForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="text-sm font-bold text-navy-950">
           Name *
-          <input name="name" required className={inputClass} placeholder="Your name" />
+          <input id="name" name="name" type="text" required className={inputClass} placeholder="Your name" />
+          <ValidationError field="name" errors={state.errors} />
         </label>
         <label className="text-sm font-bold text-navy-950">
           Email *
-          <input name="email" type="email" required className={inputClass} placeholder="you@example.com" />
+          <input id="email" name="email" type="email" required className={inputClass} placeholder="you@example.com" />
+          <ValidationError field="email" errors={state.errors} />
         </label>
         <label className="text-sm font-bold text-navy-950">
           Phone number <span className="font-normal text-slate-400">(optional)</span>
-          <input name="phone" type="tel" className={inputClass} placeholder="(555) 555-5555" />
+          <input id="phone" name="phone" type="tel" className={inputClass} placeholder="(555) 555-5555" />
+          <ValidationError field="phone" errors={state.errors} />
         </label>
         <label className="text-sm font-bold text-navy-950">
           Service address *
-          <input name="address" required className={inputClass} placeholder="Street, city, ZIP" />
+          <input id="address" name="service_address" type="text" required className={inputClass} placeholder="Street, city, ZIP" />
+          <ValidationError field="service_address" errors={state.errors} />
         </label>
       </div>
       <label className="mt-5 block text-sm font-bold text-navy-950">
         Tell us about your concrete *
-        <textarea name="message" required rows={5} className={inputClass} placeholder="Driveway, sidewalk, approximate size, visible stains..." />
+        <textarea id="message" name="message" required rows={5} className={inputClass} placeholder="Driveway, sidewalk, approximate size, visible stains..." />
+        <ValidationError field="message" errors={state.errors} />
       </label>
-      <input type="hidden" name="_subject" value="New quote request from Peach State Pressure Washing website" />
-      <button type="submit" disabled={state === "sending"} className="btn-primary mt-6 w-full disabled:opacity-60">
-        {state === "sending" ? "Sending..." : "Request Your Free Quote"}
+      <input type="hidden" name="business" value="Peach State Pressure Washing" />
+      <input type="hidden" name="lead_source" value="Website quote form" />
+      <button type="submit" disabled={state.submitting} className="btn-primary mt-6 w-full disabled:opacity-60">
+        {state.submitting ? "Sending..." : "Request Your Free Quote"}
       </button>
-      {state === "error" && <p className="mt-4 text-center text-sm font-semibold text-red-600">Something went wrong. Please call or text us instead.</p>}
-      {state === "unconfigured" && <p className="mt-4 text-center text-sm font-semibold text-amber-700">Online requests are not connected yet. Please call or text (703) 687-7551.</p>}
+      <ValidationError errors={state.errors} />
       <p className="mt-4 text-center text-xs leading-5 text-slate-400">No pressure. No spam. Just a straightforward quote from a local team.</p>
     </form>
   );

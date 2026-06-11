@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
-import { QuoteForm } from "@/components/QuoteForm";
+import QuoteForm from "@/components/QuoteForm";
 import { PhoneIcon } from "@/components/Icons";
 import { phoneDisplay, phoneHref, serviceAreas, textHref } from "@/data/site";
 
