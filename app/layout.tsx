@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    images: [{ url: "/images/driveway-wide.jpg", width: 1600, height: 1200, alt: "Concrete driveway before and after professional pressure washing" }],
+    images: [{ url: "/images/before-after-1.jpg", width: 1851, height: 1267, alt: "Concrete walkway before and after professional pressure washing" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Peach State Pressure Washing",
     description: "Professional concrete pressure washing in southern Metro Atlanta.",
-    images: ["/images/driveway-wide.jpg"],
+    images: ["/images/before-after-1.jpg"],
   },
   robots: { index: true, follow: true },
 };
@@ -46,7 +46,7 @@ const localBusinessSchema = {
   description: "College-owned concrete pressure washing business serving southern Metro Atlanta.",
   telephone: "+1-703-687-7551",
   url: siteUrl,
-  image: `${siteUrl}/images/driveway-wide.jpg`,
+  image: `${siteUrl}/images/before-after-1.jpg`,
   areaServed: ["Peachtree City", "Sharpsburg", "Senoia", "Fayetteville", "Brooks", "Tyrone"].map((name) => ({
     "@type": "City",
     name,

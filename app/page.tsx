@@ -50,8 +50,8 @@ export default function HomePage() {
           <div className="relative">
             <div className="absolute -inset-5 rotate-2 rounded-[2.5rem] bg-peach-200/60" />
             <BeforeAfter
-              src="/images/driveway-wide.jpg"
-              alt="Dirty concrete driveway before pressure washing and bright driveway after cleaning"
+              src="/images/before-after-1.jpg"
+              alt="Concrete walkway before and after professional pressure washing"
               className="relative aspect-[4/3]"
             />
             <div className="absolute -bottom-6 left-4 right-4 rounded-2xl bg-white p-4 shadow-soft sm:left-auto sm:right-6 sm:w-72">
@@ -94,8 +94,8 @@ export default function HomePage() {
       <section className="bg-skywash px-5 py-16 lg:px-8 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <BeforeAfter
-            src="/images/driveway-tall.jpg"
-            alt="Long residential concrete driveway before and after pressure washing"
+            src="/images/before-after-2.jpg"
+            alt="Residential concrete patio before and after pressure washing"
             className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]"
           />
           <div>
